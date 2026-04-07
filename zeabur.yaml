@@ -1,0 +1,10 @@
+# Zeabur 設定檔
+name: claude-code-30-days
+services:
+  - name: claude-code-course
+    type: web
+    buildCommand: echo "Static site"
+    startCommand: nginx -g "daemon off;"
+    env:
+      - key: PORT
+        value: "80"

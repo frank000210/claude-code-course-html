@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 01: 環境安裝與設定 - Claude Code 30 Days</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <span class="day-badge">Day 01</span>
+            <h1>環境安裝與設定</h1>
+        </div>
+    </header>
+    
+    <main class="container lesson-content">
+        <section class="lesson-section">
+            <h3>🎯 今日學習重點</h3>
+            <ul>
+                <li>認識 Claude Code</li>
+                <li>安裝 Claude Code</li>
+                <li>登入與驗證</li>
+                <li>基本設定</li>
+            </ul>
+        </section>
+        
+        <section class="lesson-section">
+            <h3>📚 課程內容</h3>
+            
+            <h4>1. 什麼是 Claude Code？</h4>
+            <p><strong>Claude Code</strong> 是 Anthropic 推出的命令列 AI 程式設計助手。</p>
+            
+            <div class="practice-box">
+                <h4>核心特色</h4>
+                <ul>
+                    <li><strong>代理式（Agentic）</strong>：理解整個程式碼庫，自動執行任務</li>
+                    <li><strong>高權限</strong>：直接編輯檔案、執行命令</li>
+                    <li><strong>上下文感知</strong>：理解專案結構、Git 歷史</li>
+                    <li><strong>工具整合</strong>：Skills、MCP、Plugins</li>
+                </ul>
+            </div>
+            
+            <h4>Claude Code vs Claude Chat</h4>
+            <table>
+                <tr>
+                    <th>項目</th>
+                    <th>Claude Chat</th>
+                    <th>Claude Code</th>
+                </tr>
+                <tr>
+                    <td>環境</td>
+                    <td>網頁聊天</td>
+                    <td>終端機</td>
+                </tr>
+                <tr>
+                    <td>存取</td>
+                    <td>有限</td>
+                    <td>完整檔案系統</td>
+                </tr>
+                <tr>
+                    <td>權限</td>
+                    <td>讀取</td>
+                    <td>讀取 + 寫入 + 執行</td>
+                </tr>
+                <tr>
+                    <td>適合</td>
+                    <td>一般對話</td>
+                    <td>程式開發</td>
+                </tr>
+            </table>
+        </section>
+        
+        <section class="lesson-section">
+            <h3>🔧 安裝 Claude Code</h3>
+            
+            <h4>系統需求</h4>
+            <ul>
+                <li><strong>macOS</strong>: 10.15 或更高版本</li>
+                <li><strong>Linux</strong>: Ubuntu 18.04+ 或同等版本</li>
+                <li><strong>Windows</strong>: Windows 10+（需 WSL2）</li>
+            </ul>
+            
+            <h4>安裝方式</h4>
+            
+            <h5>方式一：官方安裝腳本（推薦）</h5>
+            <pre><code># macOS/Linux
+curl -fsSL https://claude.ai/install.sh | sh</code></pre>
+            
+            <h5>方式二：npm 安裝</h5>
+            <pre><code># 需要先安裝 Node.js
+npm install -g @anthropic/claude-code</code></pre>
+            
+            <h5>方式三：Homebrew（macOS）</h5>
+            <pre><code>brew install claude-code</code></pre>
+        </section>
+        
+        <section class="lesson-section">
+            <h3>🔑 登入與驗證</h3>
+            
+            <h4>登入 Anthropic 帳號</h4>
+            <pre><code>claude login</code></pre>
+            <p>系統會開啟瀏覽器進行認證。</p>
+            
+            <h4>驗證安裝</h4>
+            <pre><code># 檢查版本
+claude --version
+
+# 檢查狀態
+claude status</code></pre>
+            
+            <h4>預期輸出</h4>
+            <pre><code>Claude Code v1.x.x
+Status: Logged in as your-email@example.com</code></pre>
+        </section>
+        
+        <section class="lesson-section">
+            <h3>⚙️ 基本設定</h3>
+            
+            <h4>設定檔位置</h4>
+            <pre><code>~/.claude/
+├── config.json      # 主設定檔
+├── .claude_api_key # API 金鑰
+└── mcp.json        # MCP 設定</code></pre>
+            
+            <h4>常用設定</h4>
+            <pre><code>// ~/.claude/config.json
+{
+  "model": "claude-sonnet-4-20250514",
+  "maxTokens": 8192,
+  "temperature": 0.7,
+  "workingDirectory": "~/projects"
+}</code></pre>
+            
+            <h4>環境變數</h4>
+            <pre><code># 設定 API Key
+export ANTHROPIC_API_KEY="your-api-key"
+
+# 設定預設模型
+export CLAUDE_MODEL="claude-sonnet-4-20250514"</code></pre>
+        </section>
+        
+        <section class="lesson-section">
+            <h3>🚀 第一個指令</h3>
+            
+            <h4>啟動互動模式</h4>
+            <pre><code>claude</code></pre>
+            
+            <h4>簡單對話</h4>
+            <pre><code>You: 幫我建立一個 Python Hello World 程式
+
+Claude: 我會幫你建立一個簡單的 Python Hello World 程式。
+
+[建立檔案 hello.py]
+print("Hello, World!")
+
+程式已建立完成！你可以使用以下指令執行：
+python hello.py</code></pre>
+        </section>
+        
+        <section class="lesson-section">
+            <h3>🎬 教學影片</h3>
+            <a href="https://www.youtube.com/watch?v=AT4b9kLtQCQ" target="_blank" class="video-link">
+                ▶️ Claude Code 從0 到 1 上手教學
+            </a>
+            <a href="https://www.youtube.com/watch?v=PmlEWW8WMf0" target="_blank" class="video-link">
+                ▶️ Claude Code 實戰攻略
+            </a>
+        </section>
+        
+        <section class="lesson-section">
+            <h3>🔨 實作練習</h3>
+            
+            <div class="practice-box">
+                <h4>練習 1：驗證安裝</h4>
+                <pre><code># 1. 檢查版本
+claude --version
+
+# 2. 啟動 Claude Code
+claude
+
+# 3. 輸入以下指令
+# 你好，請自我介紹</code></pre>
+            </div>
+            
+            <div class="practice-box">
+                <h4>練習 2：建立第一個專案</h4>
+                <pre><code># 1. 建立專案目錄
+mkdir my-first-claude-project
+cd my-first-claude-project
+
+# 2. 初始化 Git
+git init
+
+# 3. 啟動 Claude Code
+claude
+
+# 4. 輸入以下指令
+# 請幫我建立一個 Python 專案，包含：
+# - README.md
+# - requirements.txt
+# - main.py（Hello World）</code></pre>
+            </div>
+        </section>
+        
+        <section class="lesson-section">
+            <h3>📝 今日小結</h3>
+            <table>
+                <tr>
+                    <th>項目</th>
+                    <th>狀態</th>
+                </tr>
+                <tr>
+                    <td>Claude Code 已安裝</td>
+                    <td>⬜</td>
+                </tr>
+                <tr>
+                    <td>已登入 Anthropic 帳號</td>
+                    <td>⬜</td>
+                </tr>
+                <tr>
+                    <td>版本驗證通過</td>
+                    <td>⬜</td>
+                </tr>
+                <tr>
+                    <td>第一個專案已建立</td>
+                    <td>⬜</td>
+                </tr>
+            </table>
+        </section>
+        
+        <section class="lesson-section">
+            <h3>🔮 明日預告</h3>
+            <p><strong>Day 02: 基本指令操作</strong></p>
+            <ul>
+                <li>claude 指令詳解</li>
+                <li>常用參數</li>
+                <li>互動模式</li>
+                <li>批次模式</li>
+            </ul>
+        </section>
+        
+        <section class="lesson-section">
+            <h3>📚 延伸閱讀</h3>
+            <ul>
+                <li><a href="https://code.claude.com/docs/zh-TW/overview" target="_blank">Claude Code 官方文件</a></li>
+                <li><a href="http://www.runoob.com/ai-agent/claude-code.html" target="_blank">菜鳥教程 - Claude Code 入門</a></li>
+                <li><a href="https://ithelp.ithome.com.tw/articles/10382103" target="_blank">iT 邦幫忙 - Claude Code 從零到上手</a></li>
+            </ul>
+        </section>
+        
+        <div class="nav-buttons">
+            <a href="../index.html" class="nav-btn">🏠 返回首頁</a>
+            <a href="../day02/index.html" class="nav-btn">下一篇 → Day 02</a>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Claude Code 30 日專家養成課程 - Day 01</p>
+            <p>Made with ❤️ by Xiao-Mei</p>
+        </div>
+    </footer>
+</body>
+</html>
